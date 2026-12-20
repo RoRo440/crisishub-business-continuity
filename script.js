@@ -624,4 +624,29 @@ if (incidentSearch) {
         });
     });
 }
+// Incident Severity Filter
+
+const severityFilter = document.getElementById("severityFilter");
+
+if (severityFilter) {
+    severityFilter.addEventListener("change", function () {
+
+        const selectedSeverity = this.value.toLowerCase();
+        const searchValue = document.getElementById("incidentSearch").value.toLowerCase();
+
+        document.querySelectorAll("#incidentTableBody tr").forEach(row => {
+
+            const rowText = row.textContent.toLowerCase();
+            const severityText = row.cells[2].textContent.toLowerCase();
+
+            const matchesSearch = rowText.includes(searchValue);
+            const matchesSeverity =
+                selectedSeverity === "" ||
+                severityText.includes(selectedSeverity);
+
+            row.style.display =
+                matchesSearch && matchesSeverity ? "" : "none";
+        });
+    });
+}
 
