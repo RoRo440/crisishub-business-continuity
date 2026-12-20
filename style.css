@@ -525,3 +525,235 @@ body.emergency-mode .topbar {
         grid-template-columns: 1fr;
     }
 }
+
+/* =================================
+   CRISIS MANAGEMENT MODULE
+================================= */
+
+.crisis-section {
+    padding: 25px;
+}
+
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.section-title h2 {
+    color: var(--navy);
+    font-size: 20px;
+}
+
+.section-title p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.section-tag {
+    background: var(--blue-light);
+    color: var(--blue);
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    padding: 8px 12px;
+    border-radius: 20px;
+}
+
+/* INCIDENT FORM */
+
+.crisis-form {
+    margin-bottom: 25px;
+    padding: 25px;
+}
+
+.crisis-form h3 {
+    font-size: 16px;
+    color: var(--navy);
+}
+
+.form-description {
+    color: var(--muted);
+    font-size: 11px;
+    margin: 5px 0 22px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-group label {
+    color: var(--text);
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #fafbfd;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--blue);
+    background: var(--white);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+/* PRIMARY BUTTON */
+
+.primary-button {
+    margin-top: 20px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 7px;
+    background: var(--blue);
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.primary-button:hover {
+    background: #245fa7;
+}
+
+/* INCIDENT TABLE */
+
+.incident-table-panel {
+    padding: 22px;
+}
+
+.record-count {
+    color: var(--blue);
+    background: var(--blue-light);
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.incident-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+.incident-table th {
+    text-align: left;
+    background: #f5f7fa;
+    color: #758399;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 14px 12px;
+    white-space: nowrap;
+}
+
+.incident-table td {
+    padding: 15px 12px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    font-size: 11px;
+}
+
+.incident-table tbody tr:hover {
+    background: #f9fbfd;
+}
+
+/* SEVERITY LEVELS */
+
+.severity.low {
+    background: #e7f5ed;
+    color: #278457;
+}
+
+.severity.critical {
+    background: #fce1e1;
+    color: #b82020;
+}
+
+/* ACTION BUTTON */
+
+.action-button {
+    border: 1px solid var(--border);
+    background: var(--white);
+    color: var(--blue);
+    padding: 7px 11px;
+    border-radius: 5px;
+    font-size: 10px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+.action-button:hover {
+    background: var(--blue-light);
+    border-color: var(--blue);
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 700px) {
+
+    .crisis-section {
+        padding: 18px;
+    }
+
+    .section-title {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+
+    .crisis-form {
+        padding: 18px;
+    }
+
+    .incident-table-panel {
+        padding: 15px;
+    }
+}
+
