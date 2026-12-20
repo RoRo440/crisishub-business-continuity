@@ -427,6 +427,9 @@ function renderIncidentTable() {
 
         tableBody.appendChild(row);
     });
+       recordCount.textContent = incidents.length;
+    renderHistoryTable();
+}
 
     recordCount.textContent =
         incidents.length + " Records";
@@ -489,5 +492,34 @@ function viewEmergencyPlan(planName) {
 
 function closeEmergencyPlan() {
     document.getElementById("planDetails").style.display = "none";
+}
+// Render Incident History
+
+function renderHistoryTable() {
+    const historyBody = document.getElementById("historyTableBody");
+
+    if (!historyBody) return;
+
+    historyBody.innerHTML = "";
+
+    incidents.forEach((incident, index) => {
+        const row = document.createElement("tr");
+
+        const values = [
+            `INC-${String(index + 1).padStart(3, "0")}`,
+            incident.title,
+            incident.department,
+            incident.severity,
+            incident.status
+        ];
+
+        values.forEach(value => {
+            const cell = document.createElement("td");
+            cell.textContent = value || "N/A";
+            row.appendChild(cell);
+        });
+
+        historyBody.appendChild(row);
+    });
 }
 
