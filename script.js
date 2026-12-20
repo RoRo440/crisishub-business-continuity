@@ -76,12 +76,17 @@ function saveSettings() {
 // UPDATE DASHBOARD STATISTICS
 
 function updateDashboard() {
+
     const total = incidents.length;
 
     const active = incidents.filter(
-        incident => incident.status === "Active" ||
-                    incident.status === "Monitoring"
+        incident =>
+            incident.status === "Active" ||
+            incident.status === "Monitoring"
     ).length;
+
+    const emergencyPlansCount = 4;
+    const criticalContactsCount = 4;
 
     document.getElementById("totalIncidents").textContent =
         String(total).padStart(2, "0");
@@ -89,10 +94,20 @@ function updateDashboard() {
     document.getElementById("activeIncidents").textContent =
         String(active).padStart(2, "0");
 
-    renderIncidents();
-}
+    const plansElement = document.getElementById("totalPlans");
+    if (plansElement) {
+        plansElement.textContent = String(emergencyPlansCount).padStart(2, "0");
+    }
 
-// RENDER INCIDENT LIST
+    const contactsElement = document.getElementById("totalContacts");
+    if (contactsElement) {
+        contactsElement.textContent = String(criticalContactsCount).padStart(2, "0");
+    }
+
+    renderIncidents();
+    renderIncidentTable();
+    renderHistoryTable();
+}
 
 function renderIncidents() {
     const incidentList = document.getElementById(
