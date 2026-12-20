@@ -829,4 +829,42 @@ body.emergency-mode .topbar {
     color: #334155;
     line-height: 1.7;
 }
+/* Critical Contacts Section */
+
+.contacts-table-container {
+    background: #ffffff;
+    padding: 20px;
+    margin-top: 25px;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    overflow-x: auto;
+}
+
+.contacts-table-container table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.contacts-table-container th {
+    background: #f1f5f9;
+    color: #334155;
+    padding: 15px;
+    text-align: left;
+    font-size: 13px;
+}
+
+.contacts-table-container td {
+    padding: 15px;
+    border-bottom: 1px solid #e5e7eb;
+    color: #475569;
+    font-size: 14px;
+}
+
+.contacts-table-container tr:last-child td {
+    border-bottom: none;
+}
+
+.contacts-table-container tbody tr:hover {
+    background: #f8fafc;
+}
 
