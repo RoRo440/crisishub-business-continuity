@@ -522,4 +522,22 @@ function renderHistoryTable() {
         historyBody.appendChild(row);
     });
 }
+// Recovery Checklist Auto Save
+
+document.querySelectorAll(".recovery-item input").forEach((checkbox, index) => {
+
+    const savedState = localStorage.getItem(
+        "recoveryTask_" + index
+    );
+
+    checkbox.checked = savedState === "true";
+
+    checkbox.addEventListener("change", function () {
+        localStorage.setItem(
+            "recoveryTask_" + index,
+            checkbox.checked
+        );
+    });
+
+});
 
