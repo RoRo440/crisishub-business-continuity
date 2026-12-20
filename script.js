@@ -452,4 +452,42 @@ loadIncidents();
 renderIncidentTable();
 
 updateDashboard();
+// Emergency Plans Functions
+
+const emergencyPlans = {
+    "IT System Failure": {
+        description: "1. Notify the IT department immediately.\n2. Assess the affected systems.\n3. Activate backup systems if available.\n4. Restore services and document the incident."
+    },
+
+    "Fire Emergency": {
+        description: "1. Activate the fire alarm.\n2. Evacuate the building using designated exits.\n3. Contact emergency services.\n4. Do not re-enter until authorized."
+    },
+
+    "Network Outage": {
+        description: "1. Notify the network support team.\n2. Identify the affected network services.\n3. Activate alternative connectivity if available.\n4. Verify network restoration."
+    },
+
+    "Power Failure": {
+        description: "1. Notify facility management.\n2. Check backup power availability.\n3. Protect critical equipment.\n4. Verify systems after power restoration."
+    }
+};
+
+function viewEmergencyPlan(planName) {
+    const plan = emergencyPlans[planName];
+
+    if (!plan) return;
+
+    document.getElementById("planDetailsTitle").textContent = planName;
+    document.getElementById("planDetailsDescription").textContent = plan.description;
+    document.getElementById("planDetails").style.display = "block";
+
+    document.getElementById("planDetails").scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+    });
+}
+
+function closeEmergencyPlan() {
+    document.getElementById("planDetails").style.display = "none";
+}
 
