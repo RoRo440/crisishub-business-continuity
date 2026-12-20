@@ -555,4 +555,53 @@ document.querySelectorAll(".recovery-item input").forEach((checkbox, index) => {
     });
 
 });
+// Export Incident History to CSV
+
+function exportIncidentsCSV() {
+
+    if (incidents.length === 0) {
+        alert("No incidents available to export.");
+        return;
+    }
+
+    const headers = [
+        "Incident ID",
+        "Title",
+        "Type",
+        "Severity",
+        "Department",
+        "Status",
+        "Description"
+    ];
+
+    const rows = incidents.map((incident, index) => [
+        `INC-${String(index + 1).padStart(3, "0")}`,
+        incident.title,
+        incident.type || "General",
+        incident.severity,
+        incident.department,
+        incident.status,
+        incident.description || ""
+    ]);
+
+    const csvContent = [headers, ...rows]
+        .map(row =>
+            row.map(value =>
+                `"${String(value).replace(/"/g, '""')}"`
+            ).join(",")
+        )
+        .join("\n");
+
+    const blob = new Blob(
+        ["\uFEFF" + csvContent],
+        { type: "text/csv;charset=utf-8;" }
+    );
+
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "CrisisHub-Incident-History.csv";
+    link.click();
+
+    URL.revokeObjectURL(link.href);
+}
 
