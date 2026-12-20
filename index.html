@@ -276,10 +276,65 @@
 </section>
 
 
-        <section id="plans" class="content-section">
+       <section id="plans" class="content-section">
+    <div class="section-title">
+        <div>
             <h2>Emergency Plans</h2>
-            <p>Access emergency response procedures.</p>
-        </section>
+            <p>Access emergency response procedures and action plans.</p>
+        </div>
+        <span class="section-tag">Response Center</span>
+    </div>
+
+    <div class="plans-grid">
+
+        <div class="plan-card">
+            <div class="plan-icon">🖥️</div>
+            <h3>IT System Failure</h3>
+            <p>Procedures for responding to critical system outages and technical failures.</p>
+            <span class="plan-status active">Available</span>
+            <button class="primary-button" onclick="viewEmergencyPlan('IT System Failure')">
+                View Plan
+            </button>
+        </div>
+
+        <div class="plan-card">
+            <div class="plan-icon">🔥</div>
+            <h3>Fire Emergency</h3>
+            <p>Evacuation procedures and emergency response guidelines.</p>
+            <span class="plan-status active">Available</span>
+            <button class="primary-button" onclick="viewEmergencyPlan('Fire Emergency')">
+                View Plan
+            </button>
+        </div>
+
+        <div class="plan-card">
+            <div class="plan-icon">🌐</div>
+            <h3>Network Outage</h3>
+            <p>Steps for handling network interruptions and restoring connectivity.</p>
+            <span class="plan-status active">Available</span>
+            <button class="primary-button" onclick="viewEmergencyPlan('Network Outage')">
+                View Plan
+            </button>
+        </div>
+
+        <div class="plan-card">
+            <div class="plan-icon">⚡</div>
+            <h3>Power Failure</h3>
+            <p>Response procedures for electrical outages and service disruption.</p>
+            <span class="plan-status active">Available</span>
+            <button class="primary-button" onclick="viewEmergencyPlan('Power Failure')">
+                View Plan
+            </button>
+        </div>
+
+    </div>
+
+    <div id="planDetails" class="plan-details" style="display:none;">
+        <h3 id="planDetailsTitle"></h3>
+        <p id="planDetailsDescription"></p>
+        <button class="action-button" onclick="closeEmergencyPlan()">Close</button>
+    </div>
+</section>
 
         <section id="contacts" class="content-section">
             <h2>Critical Contacts</h2>
