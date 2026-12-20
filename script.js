@@ -253,3 +253,203 @@ document.addEventListener(
     "DOMContentLoaded",
     initializeApp
 );
+
+// =================================
+// CRISIS MANAGEMENT MODULE
+// =================================
+
+// SAVE INCIDENTS TO LOCAL STORAGE
+
+function saveIncidents() {
+    localStorage.setItem(
+        "crisisHubIncidents",
+        JSON.stringify(incidents)
+    );
+}
+
+// LOAD SAVED INCIDENTS
+
+function loadIncidents() {
+    const savedIncidents = localStorage.getItem(
+        "crisisHubIncidents"
+    );
+
+    if (savedIncidents) {
+        try {
+            const parsedIncidents = JSON.parse(savedIncidents);
+
+            if (Array.isArray(parsedIncidents)) {
+                incidents = parsedIncidents;
+            }
+        } catch (error) {
+            console.error("Unable to load incidents:", error);
+        }
+    }
+}
+
+// GENERATE INCIDENT ID
+
+function generateIncidentId() {
+    return incidents.length > 0
+        ? Math.max(...incidents.map(item => item.id)) + 1
+        : 1;
+}
+
+// REGISTER NEW INCIDENT
+
+function registerIncident(event) {
+    event.preventDefault();
+
+    const title = document.getElementById(
+        "incidentTitle"
+    ).value.trim();
+
+    const type = document.getElementById(
+        "incidentType"
+    ).value;
+
+    const severity = document.getElementById(
+        "incidentSeverity"
+    ).value;
+
+    const department = document.getElementById(
+        "incidentDepartment"
+    ).value;
+
+    const description = document.getElementById(
+        "incidentDescription"
+    ).value.trim();
+
+    if (!title || !type || !severity || !department) {
+        alert("Please complete all required fields.");
+        return;
+    }
+
+    const newIncident = {
+        id: generateIncidentId(),
+        title: title,
+        type: type,
+        severity: severity,
+        department: department,
+        description: description,
+        status: "Active",
+        createdAt: new Date().toISOString()
+    };
+
+    incidents.push(newIncident);
+
+    saveIncidents();
+
+    renderIncidentTable();
+
+    updateDashboard();
+
+    document.getElementById("incidentForm").reset();
+
+    alert("Incident registered successfully.");
+}
+
+// RENDER INCIDENT TABLE
+
+function renderIncidentTable() {
+    const tableBody = document.getElementById(
+        "incidentTableBody"
+    );
+
+    const recordCount = document.getElementById(
+        "incidentRecordCount"
+    );
+
+    if (!tableBody || !recordCount) return;
+
+    tableBody.innerHTML = "";
+
+    incidents.forEach(incident => {
+
+        const row = document.createElement("tr");
+
+        const titleCell = document.createElement("td");
+        titleCell.textContent = incident.title;
+
+        const typeCell = document.createElement("td");
+        typeCell.textContent = incident.type || "General";
+
+        const severityCell = document.createElement("td");
+
+        const severityBadge = document.createElement("span");
+
+        severityBadge.className =
+            "severity " + incident.severity.toLowerCase();
+
+        severityBadge.textContent = incident.severity;
+
+        severityCell.appendChild(severityBadge);
+
+        const departmentCell = document.createElement("td");
+        departmentCell.textContent = incident.department;
+
+        const statusCell = document.createElement("td");
+        statusCell.textContent = incident.status;
+
+        const actionCell = document.createElement("td");
+
+        const statusButton = document.createElement("button");
+
+        statusButton.className = "action-button";
+
+        statusButton.textContent =
+            incident.status === "Resolved"
+                ? "Reopen"
+                : "Resolve";
+
+        statusButton.addEventListener("click", function () {
+
+            incident.status =
+                incident.status === "Resolved"
+                    ? "Active"
+                    : "Resolved";
+
+            saveIncidents();
+
+            renderIncidentTable();
+
+            updateDashboard();
+        });
+
+        actionCell.appendChild(statusButton);
+
+        row.appendChild(titleCell);
+        row.appendChild(typeCell);
+        row.appendChild(severityCell);
+        row.appendChild(departmentCell);
+        row.appendChild(statusCell);
+        row.appendChild(actionCell);
+
+        tableBody.appendChild(row);
+    });
+
+    recordCount.textContent =
+        incidents.length + " Records";
+}
+
+// CONNECT INCIDENT FORM
+
+const incidentForm = document.getElementById(
+    "incidentForm"
+);
+
+if (incidentForm) {
+    incidentForm.addEventListener(
+        "submit",
+        registerIncident
+    );
+}
+
+// INITIALIZE CRISIS MANAGEMENT
+
+loadIncidents();
+
+renderIncidentTable();
+
+updateDashboard();
+
