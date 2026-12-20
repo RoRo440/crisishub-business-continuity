@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#14243a">
+    <meta name="description" content="CrisisHub - Emergency Management and Business Continuity Portal">
+    <title>CrisisHub | Emergency Management Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">CH</div>
+            <div>
+                <h2>CrisisHub</h2>
+                <span>Continuity Portal</span>
+            </div>
+        </div>
+
+        <div class="nav-label">MAIN MENU</div>
+
+        <nav class="navigation">
+            <a href="#dashboard" class="nav-link active">Dashboard</a>
+            <a href="#crisis" class="nav-link">Crisis Management</a>
+            <a href="#plans" class="nav-link">Emergency Plans</a>
+            <a href="#contacts" class="nav-link">Critical Contacts</a>
+            <a href="#continuity" class="nav-link">Business Continuity</a>
+            <a href="#recovery" class="nav-link">Recovery Checklist</a>
+            <a href="#history" class="nav-link">Incident History</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span>EMERGENCY RESPONSE SYSTEM</span>
+            <p>Version 1.0</p>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">CrisisHub / Overview</p>
+                <h1>Emergency Operations Center</h1>
+            </div>
+
+            <div class="topbar-info">
+                <span class="system-status">
+                    <span class="status-dot"></span>
+                    System Operational
+                </span>
+                <button class="emergency-button" id="emergencyModeBtn">
+                    Emergency Mode
+                </button>
+            </div>
+        </header>
+
+        <section id="dashboard" class="dashboard-section">
+            <div class="welcome-banner">
+                <div>
+                    <span class="eyebrow">BUSINESS CONTINUITY PLATFORM</span>
+                    <h2>Prepared for Every Situation.</h2>
+                    <p>Quick access to emergency plans, critical contacts, and recovery procedures.</p>
+                </div>
+                <div class="banner-icon">!</div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <h2>Operational Overview</h2>
+                    <p>Current emergency response status</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span>Total Incidents</span>
+                    <h3 id="totalIncidents">04</h3>
+                    <small>Recorded incidents</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Active Incidents</span>
+                    <h3 id="activeIncidents">01</h3>
+                    <small>Require monitoring</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Emergency Plans</span>
+                    <h3>08</h3>
+                    <small>Available procedures</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Critical Contacts</span>
+                    <h3>12</h3>
+                    <small>Registered contacts</small>
+                </div>
+            </div>
+
+            <div class="content-grid">
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Active Incidents</h3>
+                            <p>Current situations requiring attention</p>
+                        </div>
+                        <a href="#crisis">View All</a>
+                    </div>
+
+                    <div id="activeIncidentList" class="incident-list">
+                        <div class="incident-item">
+                            <div>
+                                <strong>IT System Outage</strong>
+                                <p>Technology Department</p>
+                            </div>
+                            <span class="severity high">High</span>
+                        </div>
+
+                        <div class="incident-item">
+                            <div>
+                                <strong>Network Disruption</strong>
+                                <p>Infrastructure Department</p>
+                            </div>
+                            <span class="severity medium">Medium</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel quick-panel">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Quick Access</h3>
+                            <p>Essential emergency resources</p>
+                        </div>
+                    </div>
+
+                    <a href="#plans" class="quick-link">Emergency Plans</a>
+                    <a href="#contacts" class="quick-link">Critical Contacts</a>
+                    <a href="#continuity" class="quick-link">Continuity Procedures</a>
+                    <a href="#recovery" class="quick-link">Recovery Checklist</a>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="crisis" class="content-section">
+            <h2>Crisis Management</h2>
+            <p>Manage and monitor organizational incidents.</p>
+        </section>
+
+        <section id="plans" class="content-section">
+            <h2>Emergency Plans</h2>
+            <p>Access emergency response procedures.</p>
+        </section>
+
+        <section id="contacts" class="content-section">
+            <h2>Critical Contacts</h2>
+            <p>Access essential emergency contact information.</p>
+        </section>
+
+        <section id="continuity" class="content-section">
+            <h2>Business Continuity</h2>
+            <p>Review alternative operational procedures.</p>
+        </section>
+
+        <section id="recovery" class="content-section">
+            <h2>Recovery Checklist</h2>
+            <p>Monitor recovery and restoration activities.</p>
+        </section>
+
+        <section id="history" class="content-section">
+            <h2>Incident History</h2>
+            <p>Review previously recorded incidents.</p>
+        </section>
+
+        <footer class="main-footer">
+            CrisisHub | Emergency Management & Business Continuity
+            <span>Demo Project – Version 1.0</span>
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
