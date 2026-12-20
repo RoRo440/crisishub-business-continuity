@@ -604,4 +604,24 @@ function exportIncidentsCSV() {
 
     URL.revokeObjectURL(link.href);
 }
+// Incident Search
+
+const incidentSearch = document.getElementById("incidentSearch");
+
+if (incidentSearch) {
+    incidentSearch.addEventListener("input", function () {
+
+        const searchValue = this.value.toLowerCase();
+
+        document.querySelectorAll("#incidentTableBody tr").forEach(row => {
+
+            const rowText = row.textContent.toLowerCase();
+
+            row.style.display = rowText.includes(searchValue)
+                ? ""
+                : "none";
+
+        });
+    });
+}
 
